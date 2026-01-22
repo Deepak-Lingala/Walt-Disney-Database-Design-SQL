@@ -1,0 +1,1230 @@
+mysql> USE the_walt_disney_db;
+Database changed
+mysql> # Query 1: Retrieve data from each table ordered by PK
+mysql> SELECT * FROM COMPANY ORDER BY company_id;
++------------+----------------------------------------+--------------------------------------------+----------------------+----------------+
+| company_id | name                                   | address                                    | industry_type        | phone_number   |
++------------+----------------------------------------+--------------------------------------------+----------------------+----------------+
+| C001       | The Walt Disney Company                | 500 S Buena Vista St, Burbank, CA 91521    | Entertainment        | (818) 560-1000 |
+| C002       | Walt Disney Animation Studios          | 2100 W Riverside Dr, Burbank, CA 91506     | Film Production      | (818) 460-0000 |
+| C003       | Pixar Animation Studios                | 1200 Park Ave, Emeryville, CA 94608        | Film Production      | (510) 922-3000 |
+| C004       | Marvel Studios                         | 500 S Buena Vista St, Burbank, CA 91521    | Film Production      | (818) 560-9100 |
+| C005       | Lucasfilm Ltd.                         | Letterman Dr, San Francisco, CA 94129      | Film Production      | (415) 623-1300 |
+| C006       | ESPN Inc.                              | 935 Middle Street, Bristol, CT 06010       | Sports Media         | (860) 766-2000 |
+| C007       | American Broadcasting Company (ABC)    | 77 West 66th Street, New York, NY 10023    | Television Network   | (212) 456-7777 |
+| C008       | 20th Century Studios                   | 10201 W Pico Blvd, Los Angeles, CA 90064   | Film Production      | (310) 369-3900 |
+| C009       | Searchlight Pictures                   | 10201 W Pico Blvd, Los Angeles, CA 90064   | Film Production      | (310) 369-4500 |
+| C010       | Disneyland Resort                      | 1313 Disneyland Dr, Anaheim, CA 92802      | Theme Parks          | (714) 781-4636 |
+| C011       | Walt Disney World Resort               | 1375 E Buena Vista Dr, Orlando, FL 32830   | Theme Parks          | (407) 939-5277 |
+| C012       | Disney Cruise Line                     | 210 Celebration Pl, Celebration, FL 34747  | Cruise Line          | (407) 566-3500 |
+| C013       | Disney Interactive                     | 1200 Grand Central Ave, Glendale, CA 91201 | Interactive Media    | (818) 483-5000 |
+| C014       | Disney Theatrical Group                | 214 W 42nd St, New York, NY 10036          | Live Entertainment   | (212) 221-1203 |
+| C015       | Disney Channel                         | 3800 W Alameda Ave, Burbank, CA 91505      | Television Network   | (818) 460-7477 |
+| C016       | Disney Parks, Experiences and Products | 500 S Buena Vista St, Burbank, CA 91521    | Theme Parks & Retail | (818) 560-1000 |
+| C017       | Walt Disney Imagineering               | 1401 Flower St, Glendale, CA 91201         | Theme Park R&D       | (818) 544-6500 |
+| C018       | Hulu LLC                               | 2500 Broadway, Santa Monica, CA 90404      | Streaming Service    | (310) 571-4700 |
+| C019       | National Geographic Partners           | 1145 17th St NW, Washington, DC 20036      | Media Publishing     | (202) 857-7000 |
+| C020       | Disney+                                | 500 S Buena Vista St, Burbank, CA 91521    | Streaming Service    | (818) 560-2020 |
++------------+----------------------------------------+--------------------------------------------+----------------------+----------------+
+20 rows in set (0.01 sec)
+
+mysql> SELECT * FROM EMPLOYEE ORDER BY employee_id;
++-------------+-------------------+-------------------------------------+------------+------------+
+| employee_id | name              | role                                | hire_date  | salary     |
++-------------+-------------------+-------------------------------------+------------+------------+
+| E001        | Robert Iger       | Chief Executive Officer             | 1996-07-01 | 1500000.00 |
+| E002        | Jennifer Lee      | Chief Creative Officer              | 2010-03-15 |  300000.00 |
+| E003        | Pete Docter       | Chief Creative Officer              | 1995-05-01 |  400000.00 |
+| E004        | Kevin Feige       | President, Marvel Studios           | 2005-01-01 |  750000.00 |
+| E005        | Kathleen Kennedy  | President, Lucasfilm                | 2012-10-30 |  600000.00 |
+| E006        | James Pitaro      | Chairman, ESPN                      | 2018-03-01 |  500000.00 |
+| E007        | Karey Burke       | President, ABC Entertainment        | 2019-01-01 |  300000.00 |
+| E008        | Steve Asbell      | President, 20th Century Studios     | 2020-01-25 |  300000.00 |
+| E009        | David Greenbaum   | President, Searchlight Pictures     | 2018-07-15 |  250000.00 |
+| E010        | Ken Potrock       | President, Disneyland Resort        | 2020-05-18 |  400000.00 |
+| E011        | Jeff Vahle        | President, Walt Disney World Resort | 2020-05-18 |  400000.00 |
+| E012        | Thomas Mazloum    | President, Disney Cruise Line       | 2021-04-01 |  350000.00 |
+| E013        | Karen Miller      | Director of Game Development        | 2015-09-01 |  120000.00 |
+| E014        | Thomas Schumacher | President, Disney Theatrical Group  | 1998-06-01 |  450000.00 |
+| E015        | Gary Marsh        | President, Disney Channel           | 1994-08-15 |  400000.00 |
+| E016        | Josh D'Amaro      | Chairman, Disney Parks & Products   | 2010-07-01 |  800000.00 |
+| E017        | Barbara Bouza     | President, Walt Disney Imagineering | 2020-07-01 |  300000.00 |
+| E018        | Joe Earley        | President, Hulu                     | 2019-03-20 |  350000.00 |
+| E019        | Courteney Monroe  | CEO, National Geographic Partners   | 2013-10-01 |  300000.00 |
+| E020        | Michael Paull     | President, Disney+                  | 2017-08-15 |  400000.00 |
++-------------+-------------------+-------------------------------------+------------+------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM SUBSCRIBER ORDER BY subscriber_id;
++---------------+------------------+------------+----------------------------+
+| subscriber_id | name             | join_date  | email                      |
++---------------+------------------+------------+----------------------------+
+| S001          | Alex Johnson     | 2019-11-12 | alex.johnson@gmail.com     |
+| S002          | Maria Gonzalez   | 2020-01-05 | maria.gonzalez@yahoo.com   |
+| S003          | John Smith       | 2018-07-20 | john.smith@hotmail.com     |
+| S004          | Emily Davis      | 2021-03-14 | emily.davis@gmail.com      |
+| S005          | Michael Brown    | 2017-08-30 | michael.brown@outlook.com  |
+| S006          | Sarah Wilson     | 2022-06-01 | sarah.wilson@gmail.com     |
+| S007          | David Lee        | 2019-09-10 | david.lee@yahoo.com        |
+| S008          | Priya Patel      | 2020-12-25 | priya.patel@gmail.com      |
+| S009          | Akira Yamamoto   | 2021-05-05 | akira.yamamoto@yahoo.com   |
+| S010          | Chen Wei         | 2016-02-19 | chen.wei@gmail.com         |
+| S011          | Mohammed Ahmed   | 2018-11-11 | mohammed.ahmed@hotmail.com |
+| S012          | Ivan Petrov      | 2023-01-01 | ivan.petrov@gmail.com      |
+| S013          | Carlos Rodriguez | 2019-07-07 | carlos.rodriguez@yahoo.com |
+| S014          | Jane Miller      | 2018-04-22 | jane.miller@gmail.com      |
+| S015          | Noel Thompson    | 2020-09-15 | noel.thompson@outlook.com  |
+| S016          | Priyanka Singh   | 2021-11-11 | priyanka.singh@gmail.com   |
+| S017          | Abdul Rahman     | 2017-01-30 | abdul.rahman@yahoo.com     |
+| S018          | Alice Kim        | 2022-02-02 | alice.kim@gmail.com        |
+| S019          | Linda Martinez   | 2019-03-03 | linda.martinez@hotmail.com |
+| S020          | Kevin Nguyen     | 2018-05-25 | kevin.nguyen@gmail.com     |
+| S021          | John Doe         | 2024-02-01 | john.doe@gmail.com         |
+| S022          | Lisa Martinez    | 2024-02-10 | lisa.martinez@gmail.com    |
++---------------+------------------+------------+----------------------------+
+22 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STOCKHOLDER ORDER BY stock_holder_id;
++-----------------+--------------------------------------+
+| stock_holder_id | name                                 |
++-----------------+--------------------------------------+
+| SH01            | Vanguard Group                       |
+| SH02            | BlackRock, Inc.                      |
+| SH03            | State Street Corporation             |
+| SH04            | Laurene Powell Jobs Trust            |
+| SH05            | George Lucas                         |
+| SH06            | Isaac 'Ike' Perlmutter               |
+| SH07            | Roy P. Disney                        |
+| SH08            | Abigail Disney                       |
+| SH09            | Christine McCarthy                   |
+| SH10            | Morgan Stanley Investment Management |
+| SH11            | Fidelity Investments                 |
+| SH12            | JPMorgan Asset Management            |
+| SH13            | CalPERS                              |
+| SH14            | Michael Eisner                       |
+| SH15            | Susan Arnold                         |
+| SH16            | T. Rowe Price                        |
+| SH17            | Citadel LLC                          |
+| SH18            | Silver Lake Partners                 |
+| SH19            | McDuck Investments LLC               |
+| SH20            | Kingdom Holding Company              |
++-----------------+--------------------------------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM CLIENT ORDER BY client_id;
++-----------+-----------------------------+
+| client_id | name                        |
++-----------+-----------------------------+
+| CL01      | McDonald's Corporation      |
+| CL02      | Hasbro, Inc.                |
+| CL03      | The Lego Group              |
+| CL04      | The Coca-Cola Company       |
+| CL05      | Target Corporation          |
+| CL06      | Netflix, Inc.               |
+| CL07      | General Motors Company      |
+| CL08      | Mattel, Inc.                |
+| CL09      | Funko, Inc.                 |
+| CL10      | Adidas AG                   |
+| CL11      | Kellogg Company             |
+| CL12      | Procter & Gamble Co.        |
+| CL13      | Apple Inc.                  |
+| CL14      | Amazon.com, Inc.            |
+| CL15      | Verizon Communications      |
+| CL16      | Samsung Electronics         |
+| CL17      | Hilton Worldwide            |
+| CL18      | Panasonic Corporation       |
+| CL19      | Google LLC                  |
+| CL20      | Sony Pictures Entertainment |
++-----------+-----------------------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM MOVIEPRODUCTION ORDER BY production_id;
++---------------+--------------------------------------------------------+--------------+-----------------+--------------+
+| production_id | title                                                  | release_date | genre           | budget       |
++---------------+--------------------------------------------------------+--------------+-----------------+--------------+
+| P001          | Frozen II                                              | 2019-11-22   | Animation       | 150000000.00 |
+| P002          | Toy Story 4                                            | 2019-06-21   | Animation       | 200000000.00 |
+| P003          | Avengers: Endgame                                      | 2019-04-26   | Superhero       | 356000000.00 |
+| P004          | Star Wars: The Last Jedi                               | 2017-12-15   | Science Fiction | 200000000.00 |
+| P005          | The Lion King                                          | 1994-06-24   | Animation       |  45000000.00 |
+| P006          | Snow White and the Seven Dwarfs                        | 1937-12-21   | Animation       |   1500000.00 |
+| P007          | Avatar: The Way of Water                               | 2022-12-16   | Science Fiction | 350000000.00 |
+| P008          | Nomadland                                              | 2020-12-04   | Drama           |   5000000.00 |
+| P009          | Black Panther                                          | 2018-02-16   | Superhero       | 200000000.00 |
+| P010          | Indiana Jones and the Raiders of the Lost Ark          | 1981-06-12   | Adventure       |  20000000.00 |
+| P011          | High School Musical                                    | 2006-01-20   | Musical         |   4000000.00 |
+| P012          | Palm Springs                                           | 2020-07-10   | Comedy          |   5000000.00 |
+| P013          | Free Solo                                              | 2018-09-28   | Documentary     |   1500000.00 |
+| P014          | Noelle                                                 | 2019-11-12   | Family          |  40000000.00 |
+| P015          | Up                                                     | 2009-05-29   | Animation       | 175000000.00 |
+| P016          | Pirates of the Caribbean: The Curse of the Black Pearl | 2003-07-09   | Adventure       | 140000000.00 |
+| P017          | Mary Poppins                                           | 1964-08-27   | Family          |   6000000.00 |
+| P018          | O.J.: Made in America                                  | 2016-06-11   | Documentary     |   5000000.00 |
+| P019          | Home Alone                                             | 1990-11-16   | Comedy          |  18000000.00 |
+| P020          | The Simpsons Movie                                     | 2007-07-27   | Animation       |  75000000.00 |
++---------------+--------------------------------------------------------+--------------+-----------------+--------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM ATTRACTIONS ORDER BY attraction_id;
++---------------+------------------------------------------------+-----------------+----------------------------------+
+| attraction_id | attraction_name                                | attraction_type | location                         |
++---------------+------------------------------------------------+-----------------+----------------------------------+
+| A001          | Space Mountain                                 | Roller Coaster  | Disneyland Park (Anaheim)        |
+| A002          | Radiator Springs Racers                        | Car Ride        | Disney California Adventure      |
+| A003          | Pirates of the Caribbean                       | Boat Ride       | Magic Kingdom (Orlando)          |
+| A004          | Spaceship Earth                                | Dark Ride       | Epcot (Orlando)                  |
+| A005          | The Twilight Zone Tower of Terror              | Drop Tower      | Disney's Hollywood Studios       |
+| A006          | Expedition Everest                             | Roller Coaster  | Disney's Animal Kingdom          |
+| A007          | Big Thunder Mountain Railroad                  | Roller Coaster  | Disneyland Paris                 |
+| A008          | Ratatouille: The Adventure                     | Dark Ride       | Walt Disney Studios Park (Paris) |
+| A009          | Pooh's Hunny Hunt                              | Dark Ride       | Tokyo Disneyland                 |
+| A010          | Journey to the Center of the Earth             | Thrill Ride     | Tokyo DisneySea                  |
+| A011          | Mystic Manor                                   | Dark Ride       | Hong Kong Disneyland             |
+| A012          | Tron Lightcycle Power Run                      | Roller Coaster  | Shanghai Disneyland              |
+| A013          | Crush 'n' Gusher                               | Water Slide     | Disney's Typhoon Lagoon          |
+| A014          | Summit Plummet                                 | Water Slide     | Disney's Blizzard Beach          |
+| A015          | Haunted Mansion                                | Dark Ride       | Disneyland Park (Anaheim)        |
+| A016          | Splash Mountain                                | Log Flume       | Magic Kingdom (Orlando)          |
+| A017          | Soarin' Around the World                       | Simulator       | Epcot (Orlando)                  |
+| A018          | Kilimanjaro Safaris                            | Safari Ride     | Disney's Animal Kingdom          |
+| A019          | Star Wars: Rise of the Resistance              | Dark Ride       | Disney's Hollywood Studios       |
+| A020          | Guardians of the Galaxy – Mission: BREAKOUT!   | Drop Tower      | Disney California Adventure      |
++---------------+------------------------------------------------+-----------------+----------------------------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM MERCHANDISE ORDER BY merchandise_id;
++----------------+------------------------------------+--------------+--------+
+| merchandise_id | product_name                       | category     | price  |
++----------------+------------------------------------+--------------+--------+
+| M001           | Mickey Mouse Plush                 | Toy          |  25.99 |
+| M002           | Elsa Doll                          | Toy          |  19.99 |
+| M003           | Luxo Lamp Replica                  | Collectible  |  89.99 |
+| M004           | Iron Man Action Figure             | Toy          |  29.99 |
+| M005           | Lightsaber Replica                 | Toy          | 129.99 |
+| M006           | ESPN Baseball Cap                  | Apparel      |  15.99 |
+| M007           | ABC Network Coffee Mug             | Souvenir     |   9.99 |
+| M008           | Avatar Collector's Edition Blu-ray | Media        |  39.99 |
+| M009           | Nomadland Movie Poster             | Poster       |   9.99 |
+| M010           | Mickey Mouse Ear Hat               | Souvenir     |  24.99 |
+| M011           | Disney MagicBand                   | Electronics  |  29.99 |
+| M012           | Captain Mickey Plush               | Toy          |  29.99 |
+| M013           | Kingdom Hearts Video Game          | Video Game   |  59.99 |
+| M014           | Lion King Broadway Soundtrack CD   | Media        |  15.99 |
+| M015           | High School Musical DVD Set        | Media        |  29.99 |
+| M016           | Disney Castle Playset              | Toy          |  99.99 |
+| M017           | Imagineering Art Book              | Book         |  49.99 |
+| M018           | Hulu 1-Year Subscription Card      | Subscription |  59.99 |
+| M019           | NatGeo Telescope                   | Electronics  | 149.99 |
+| M020           | Baby Yoda Plush Toy                | Toy          |  39.99 |
++----------------+------------------------------------+--------------+--------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM EMPLOYEE_CONTACT ORDER BY employee_id, contact_info;
++-------------+-----------------------------------------+
+| employee_id | contact_info                            |
++-------------+-----------------------------------------+
+| E001        | robert.iger@disney.com                  |
+| E002        | jennifer.lee@disneyanimation.com        |
+| E003        | pete.docter@pixar.com                   |
+| E004        | kevin.feige@marvel.com                  |
+| E005        | kathleen.kennedy@lucasfilm.com          |
+| E006        | james.pitaro@espn.com                   |
+| E007        | karey.burke@abc.com                     |
+| E008        | steve.asbell@20thcenturystudios.com     |
+| E009        | david.greenbaum@searchlightpictures.com |
+| E010        | ken.potrock@disneyland.com              |
+| E011        | jeff.vahle@disneyworld.com              |
+| E012        | thomas.mazloum@disneycruise.com         |
+| E013        | karen.miller@disneyinteractive.com      |
+| E014        | thomas.schumacher@disneytheatrical.com  |
+| E015        | gary.marsh@disneychannel.com            |
+| E016        | josh.damaro@disneyparks.com             |
+| E017        | barbara.bouza@disney.com                |
+| E018        | joe.earley@hulu.com                     |
+| E019        | courteney.monroe@natgeo.com             |
+| E020        | michael.paull@disneyplus.com            |
++-------------+-----------------------------------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM EMPLOYS ORDER BY employee_id, company_id;
++-------------+------------+
+| employee_id | company_id |
++-------------+------------+
+| E001        | C001       |
+| E002        | C002       |
+| E003        | C003       |
+| E004        | C004       |
+| E005        | C005       |
+| E006        | C006       |
+| E007        | C007       |
+| E008        | C008       |
+| E009        | C009       |
+| E010        | C010       |
+| E011        | C011       |
+| E012        | C012       |
+| E013        | C013       |
+| E014        | C014       |
+| E015        | C015       |
+| E016        | C016       |
+| E017        | C017       |
+| E018        | C018       |
+| E019        | C019       |
+| E020        | C020       |
++-------------+------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM DEPARTMENT ORDER BY department_id, company_id;
++---------------+------------+------------------------+
+| department_id | company_id | name                   |
++---------------+------------+------------------------+
+| D001          | C001       | Corporate Strategy     |
+| D002          | C002       | Animation Department   |
+| D003          | C003       | Story and Animation    |
+| D004          | C004       | Creative Development   |
+| D005          | C005       | Production Department  |
+| D006          | C006       | Broadcast Department   |
+| D007          | C007       | Programming Department |
+| D008          | C008       | Film Production        |
+| D009          | C009       | Marketing Department   |
+| D010          | C010       | Park Operations        |
+| D011          | C011       | Resort Operations      |
+| D012          | C012       | Hospitality Department |
+| D013          | C013       | Software Development   |
+| D014          | C014       | Stage Production       |
+| D015          | C015       | Original Programming   |
+| D016          | C016       | Merchandise Division   |
+| D017          | C017       | Engineering & Design   |
+| D018          | C018       | Streaming Technology   |
+| D019          | C019       | Editorial Department   |
+| D020          | C020       | Streaming Content      |
++---------------+------------+------------------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STOCKHOLDERCONTACT ORDER BY stock_holder_id, contact_info;
++-----------------+-------------------------------+
+| stock_holder_id | contact_info                  |
++-----------------+-------------------------------+
+| SH01            | contact@vanguard.com          |
+| SH02            | contact@blackrock.com         |
+| SH03            | contact@statestreet.com       |
+| SH04            | lpjtrust@example.com          |
+| SH05            | glucas@example.com            |
+| SH06            | ikep@marvel.com               |
+| SH07            | roy.disney@disney.com         |
+| SH08            | abigail@example.com           |
+| SH09            | christine.mccarthy@disney.com |
+| SH10            | contact@morganstanley.com     |
+| SH11            | contact@fidelity.com          |
+| SH12            | contact@jpmorgan.com          |
+| SH13            | contact@calpers.com           |
+| SH14            | meisner@example.com           |
+| SH15            | susan.arnold@example.com      |
+| SH16            | contact@troweprice.com        |
+| SH17            | contact@citadel.com           |
+| SH18            | contact@silverlake.com        |
+| SH19            | info@mcduckllc.com            |
+| SH20            | contact@kingdom.com           |
++-----------------+-------------------------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM SHAREHOLDING ORDER BY company_id, stock_holder_id;
++------------+-----------------+-------------+-----------------+
+| company_id | stock_holder_id | SharesOwned | AcquisitionDate |
++------------+-----------------+-------------+-----------------+
+| C001       | SH01            |    20000000 | 2010-01-01      |
+| C002       | SH01            |     8000000 | 2024-01-01      |
+| C002       | SH02            |    10000000 | 2012-06-15      |
+| C003       | SH03            |     9000000 | 2015-09-30      |
+| C004       | SH04            |     8000000 | 2006-05-05      |
+| C005       | SH05            |     7000000 | 2012-12-21      |
+| C006       | SH06            |     6000000 | 2009-12-31      |
+| C007       | SH07            |     5000000 | 2003-07-01      |
+| C008       | SH08            |     4500000 | 1993-07-26      |
+| C009       | SH09            |     4000000 | 2000-01-01      |
+| C010       | SH10            |     3500000 | 2018-01-01      |
+| C011       | SH11            |     3000000 | 2018-05-01      |
+| C012       | SH12            |     3000000 | 2019-02-01      |
+| C013       | SH13            |     2500000 | 2020-03-01      |
+| C014       | SH14            |     2000000 | 1984-09-23      |
+| C015       | SH15            |     2000000 | 2021-01-01      |
+| C016       | SH16            |     1500000 | 2020-10-10      |
+| C017       | SH17            |     1000000 | 2023-01-15      |
+| C018       | SH18            |     1000000 | 2022-11-11      |
+| C019       | SH19            |      500000 | 1987-09-18      |
+| C020       | SH20            |      500000 | 1994-08-01      |
++------------+-----------------+-------------+-----------------+
+21 rows in set (0.00 sec)
+
+mysql> SELECT * FROM COMPANYCLIENTRELATION ORDER BY company_id, client_id, ServiceType;
++------------+-----------+------------------------+-----------+
+| company_id | client_id | ServiceType            | Status    |
++------------+-----------+------------------------+-----------+
+| C001       | CL01      | Promotion Partnership  | Active    |
+| C002       | CL02      | Merchandise Licensing  | Active    |
+| C003       | CL03      | Merchandise Licensing  | Active    |
+| C004       | CL04      | Advertising Deal       | Completed |
+| C005       | CL05      | Retail Distribution    | Active    |
+| C006       | CL06      | Content Licensing      | Completed |
+| C007       | CL07      | Advertising Sponsor    | Active    |
+| C008       | CL08      | Merchandise Deal       | Planned   |
+| C009       | CL09      | Collectibles Licensing | Active    |
+| C010       | CL10      | Sponsorship Deal       | Expired   |
+| C011       | CL11      | Promotional Tie-In     | Completed |
+| C012       | CL12      | Supplies Contract      | Active    |
+| C013       | CL13      | Technology Partnership | Active    |
+| C014       | CL14      | Distribution Deal      | Active    |
+| C015       | CL15      | Carrier Deal           | Active    |
+| C016       | CL18      | Technology Sponsorship | Expired   |
+| C017       | CL17      | Resort Partnership     | Active    |
+| C018       | CL16      | Device Partnership     | Active    |
+| C019       | CL19      | Content Collaboration  | Active    |
+| C020       | CL20      | Content Licensing      | Active    |
++------------+-----------+------------------------+-----------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM CLIENTCONTACT ORDER BY client_id;
++-----------+--------------+
+| client_id | contact_info |
++-----------+--------------+
+| CL01      | (555) 0201   |
+| CL02      | (555) 0202   |
+| CL03      | (555) 0203   |
+| CL04      | (555) 0204   |
+| CL05      | (555) 0205   |
+| CL06      | (555) 0206   |
+| CL07      | (555) 0207   |
+| CL08      | (555) 0208   |
+| CL09      | (555) 0209   |
+| CL10      | (555) 0210   |
+| CL11      | (555) 0211   |
+| CL12      | (555) 0212   |
+| CL13      | (555) 0213   |
+| CL14      | (555) 0214   |
+| CL15      | (555) 0215   |
+| CL16      | (555) 0216   |
+| CL17      | (555) 0217   |
+| CL18      | (555) 0218   |
+| CL19      | (555) 0219   |
+| CL20      | (555) 0220   |
++-----------+--------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM CASTANDCREW ORDER BY company_id, production_id, cast_and_crew_id;
++------------+---------------+------------------+-------------------+---------------------+
+| company_id | production_id | cast_and_crew_id | name              | role                |
++------------+---------------+------------------+-------------------+---------------------+
+| C001       | P006          | CC06             | Adriana Caselotti | Voice Actress       |
+| C001       | P016          | CC16             | Johnny Depp       | Actor               |
+| C001       | P017          | CC17             | Julie Andrews     | Actress             |
+| C002       | P001          | CC01             | Idina Menzel      | Voice Actress       |
+| C002       | P005          | CC05             | Matthew Broderick | Voice Actor         |
+| C003       | P002          | CC02             | Tom Hanks         | Voice Actor         |
+| C003       | P015          | CC15             | Ed Asner          | Voice Actor         |
+| C004       | P003          | CC03             | Robert Downey Jr. | Actor               |
+| C004       | P009          | CC09             | Chadwick Boseman  | Actor               |
+| C005       | P004          | CC04             | Mark Hamill       | Actor               |
+| C005       | P010          | CC10             | Harrison Ford     | Actor               |
+| C006       | P018          | CC18             | Ezra Edelman      | Director            |
+| C008       | P007          | CC07             | James Cameron     | Director            |
+| C008       | P019          | CC19             | Macaulay Culkin   | Actor               |
+| C008       | P020          | CC20             | Dan Castellaneta  | Voice Actor         |
+| C009       | P008          | CC08             | Chloé Zhao        | Director            |
+| C015       | P011          | CC11             | Zac Efron         | Actor               |
+| C018       | P012          | CC12             | Andy Samberg      | Actor               |
+| C019       | P013          | CC13             | Alex Honnold      | Documentary Subject |
+| C020       | P014          | CC14             | Anna Kendrick     | Actress             |
++------------+---------------+------------------+-------------------+---------------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM COMPANYATTRACTION ORDER BY company_id, attraction_id;
++------------+---------------+
+| company_id | attraction_id |
++------------+---------------+
+| C010       | A001          |
+| C010       | A002          |
+| C010       | A015          |
+| C010       | A020          |
+| C011       | A003          |
+| C011       | A004          |
+| C011       | A005          |
+| C011       | A006          |
+| C011       | A013          |
+| C011       | A014          |
+| C011       | A016          |
+| C011       | A017          |
+| C011       | A018          |
+| C011       | A019          |
+| C016       | A007          |
+| C016       | A008          |
+| C016       | A009          |
+| C016       | A010          |
+| C016       | A011          |
+| C016       | A012          |
++------------+---------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM COMPANYMERCHANDISE ORDER BY company_id, merchandise_id;
++------------+----------------+----------+--------------+--------------+--------+
+| company_id | merchandise_id | quantity | status       | listing_date | price  |
++------------+----------------+----------+--------------+--------------+--------+
+| C001       | M001           |      485 | Available    | 2023-11-01   |  25.99 |
+| C002       | M002           |      400 | Available    | 2023-11-01   |  19.99 |
+| C003       | M003           |      219 | Available    | 2023-11-01   |  89.99 |
+| C004       | M004           |      291 | Available    | 2023-11-01   |  29.99 |
+| C005       | M005           |      336 | Out of Stock | 2020-06-01   | 129.99 |
+| C006       | M006           |       97 | Available    | 2023-11-01   |  15.99 |
+| C007       | M007           |      231 | Discontinued | 2018-01-01   |   9.99 |
+| C008       | M008           |      152 | Available    | 2023-11-01   |  39.99 |
+| C009       | M009           |      164 | Available    | 2023-11-01   |   9.99 |
+| C010       | M010           |      358 | Available    | 2023-11-01   |  24.99 |
+| C011       | M011           |      445 | Available    | 2023-11-01   |  29.99 |
+| C012       | M012           |      201 | Available    | 2023-11-01   |  29.99 |
+| C013       | M013           |      165 | Available    | 2023-11-01   |  59.99 |
+| C014       | M014           |      257 | Discontinued | 2018-01-01   |  15.99 |
+| C015       | M015           |      261 | Out of Stock | 2020-06-01   |  29.99 |
+| C016       | M016           |      191 | Available    | 2023-11-01   |  99.99 |
+| C017       | M017           |      117 | Available    | 2023-11-01   |  49.99 |
+| C018       | M018           |      135 | Available    | 2023-11-01   |  59.99 |
+| C019       | M019           |      274 | Available    | 2023-11-01   | 149.99 |
+| C020       | M020           |      442 | Out of Stock | 2020-06-01   |  39.99 |
++------------+----------------+----------+--------------+--------------+--------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM COMPANYSERVICERECORDS ORDER BY company_id, department_id, employee_id, client_id, service_type;
++------------+---------------+-------------+-----------+------------------------+
+| company_id | department_id | employee_id | client_id | service_type           |
++------------+---------------+-------------+-----------+------------------------+
+| C001       | D001          | E001        | CL01      | Promotion Partnership  |
+| C002       | D002          | E002        | CL02      | Merchandise Licensing  |
+| C003       | D003          | E003        | CL03      | Merchandise Licensing  |
+| C004       | D004          | E004        | CL04      | Advertising Deal       |
+| C005       | D005          | E005        | CL05      | Retail Distribution    |
+| C006       | D006          | E006        | CL06      | Content Licensing      |
+| C007       | D007          | E007        | CL07      | Advertising Sponsor    |
+| C008       | D008          | E008        | CL08      | Merchandise Deal       |
+| C009       | D009          | E009        | CL09      | Collectibles Licensing |
+| C010       | D010          | E010        | CL10      | Sponsorship Deal       |
+| C011       | D011          | E011        | CL11      | Promotional Tie-In     |
+| C012       | D012          | E012        | CL12      | Supplies Contract      |
+| C013       | D013          | E013        | CL13      | Technology Partnership |
+| C014       | D014          | E014        | CL14      | Distribution Deal      |
+| C015       | D015          | E015        | CL15      | Carrier Deal           |
+| C016       | D016          | E016        | CL18      | Technology Sponsorship |
+| C017       | D017          | E017        | CL17      | Resort Partnership     |
+| C018       | D018          | E018        | CL16      | Device Partnership     |
+| C019       | D019          | E019        | CL19      | Content Collaboration  |
+| C020       | D020          | E020        | CL20      | Content Licensing      |
++------------+---------------+-------------+-----------+------------------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM COMPANY_DEPARTMENTS ORDER BY department_id, company_id;
++---------------+------------+
+| department_id | company_id |
++---------------+------------+
+| D001          | C001       |
+| D002          | C002       |
+| D003          | C003       |
+| D004          | C004       |
+| D005          | C005       |
+| D006          | C006       |
+| D007          | C007       |
+| D008          | C008       |
+| D009          | C009       |
+| D010          | C010       |
+| D011          | C011       |
+| D012          | C012       |
+| D013          | C013       |
+| D014          | C014       |
+| D015          | C015       |
+| D016          | C016       |
+| D017          | C017       |
+| D018          | C018       |
+| D019          | C019       |
+| D020          | C020       |
++---------------+------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM COMPANYPROFILE ORDER BY company_profile_id;
++--------------------+------------------------------------+------------------------------------+------------------------------------+------------+
+| company_profile_id | website                            | logo_details                       | motto                              | company_id |
++--------------------+------------------------------------+------------------------------------+------------------------------------+------------+
+| CP01               | https://thewaltdisneycompany.com   | Mickey Mouse logo with castle      | Where Dreams Come True             | C001       |
+| CP02               | https://disneyanimation.com        | Mickey Mouse Steamboat Willie logo | Dream, Create, Inspire             | C002       |
+| CP03               | https://pixar.com                  | Luxo Jr. lamp logo                 | Story is King                      | C003       |
+| CP04               | https://marvel.com/studios         | Marvel red logo                    | A Universe of Heroes               | C004       |
+| CP05               | https://lucasfilm.com              | Classic green Lucasfilm logo       | Imagination with no limits         | C005       |
+| CP06               | https://espn.com                   | Red ESPN wordmark logo             | The Worldwide Leader in Sports     | C006       |
+| CP07               | https://abc.com                    | ABC circle logo                    | America's Network                  | C007       |
+| CP08               | https://www.20thcenturystudios.com | Monument with spotlights logo      | Legacy of Storytelling             | C008       |
+| CP09               | https://searchlightpictures.com    | Searchlight logo with spotlights   | Spotlight on Storytelling          | C009       |
+| CP10               | https://disneyland.disney.go.com   | Sleeping Beauty Castle logo        | The Happiest Place on Earth        | C010       |
+| CP11               | https://disneyworld.disney.go.com  | Cinderella Castle logo             | The Most Magical Place on Earth    | C011       |
+| CP12               | https://disneycruise.com           | Mickey Mouse cruise ship logo      | Where Magic Meets the Sea          | C012       |
+| CP13               | https://disneyinteractive.com      | Disney Interactive logo text       | Where Magic Meets Technology       | C013       |
+| CP14               | https://disneytheatrical.com       | Disney on Broadway marquee logo    | The Magic of Broadway              | C014       |
+| CP15               | https://disneychannel.disney.com   | Disney Channel Mickey TV logo      | Follow Your Dreams                 | C015       |
+| CP16               | https://disneyparks.disney.go.com  | Castle and Mickey globe logo       | Live the Magic Everyday            | C016       |
+| CP17               | https://imagineering.disney.com    | Sorcerer Mickey logo               | If you can dream it, you can do it | C017       |
+| CP18               | https://hulu.com                   | Green Hulu text logo               | Stream Your Favorite Stories       | C018       |
+| CP19               | https://nationalgeographic.com     | Yellow rectangle NatGeo logo       | Explore the World                  | C019       |
+| CP20               | https://disneyplus.com             | Disney+ wordmark logo              | All the magic in one place         | C020       |
++--------------------+------------------------------------+------------------------------------+------------------------------------+------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM VISITOR ORDER BY visitor_id;
++------------+-----------------+----------------+----------------------------------+
+| visitor_id | name            | contact_info   | visiting_place                   |
++------------+-----------------+----------------+----------------------------------+
+| V001       | Jacob Evans     | (714) 555-1000 | Disneyland Park (Anaheim)        |
+| V002       | Sophia Lee      | (714) 555-1001 | Disney California Adventure      |
+| V003       | Ethan Davis     | (407) 555-1002 | Magic Kingdom (Orlando)          |
+| V004       | Olivia Garcia   | (407) 555-1003 | Epcot (Orlando)                  |
+| V005       | Daniel Martinez | (407) 555-1004 | Disney's Hollywood Studios       |
+| V006       | Natalie Wilson  | (407) 555-1005 | Disney's Animal Kingdom          |
+| V007       | Julien Dubois   | (407) 555-1006 | Disneyland Paris                 |
+| V008       | Chloe Bernard   | (407) 555-1007 | Walt Disney Studios Park (Paris) |
+| V009       | Hiro Tanaka     | (407) 555-1008 | Tokyo Disneyland                 |
+| V010       | Yuki Suzuki     | (407) 555-1009 | Tokyo DisneySea                  |
+| V011       | Alex Wong       | (407) 555-1010 | Hong Kong Disneyland             |
+| V012       | Li Wei          | (407) 555-1011 | Shanghai Disneyland              |
+| V013       | Amanda Miller   | (407) 555-1012 | Disney's Typhoon Lagoon          |
+| V014       | Kevin Thompson  | (407) 555-1013 | Disney's Blizzard Beach          |
+| V015       | Samantha Kim    | (714) 555-1014 | Disneyland Park (Anaheim)        |
+| V016       | David Smith     | (407) 555-1015 | Magic Kingdom (Orlando)          |
+| V017       | Laura Patel     | (407) 555-1016 | Epcot (Orlando)                  |
+| V018       | Brian Young     | (407) 555-1017 | Disney's Animal Kingdom          |
+| V019       | Emma Davies     | (407) 555-1018 | Disney's Hollywood Studios       |
+| V020       | Anthony Ramirez | (714) 555-1019 | Disney California Adventure      |
++------------+-----------------+----------------+----------------------------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM TICKET ORDER BY visitor_id, attraction_id, ticket_id;
++------------+---------------+-----------+---------------+--------+
+| visitor_id | attraction_id | ticket_id | purchase_date | price  |
++------------+---------------+-----------+---------------+--------+
+| V001       | A001          | T001      | 2024-01-15    | 109.00 |
+| V001       | A001          | T021      | 2024-02-15    | 120.00 |
+| V001       | A001          | T022      | 2024-03-01    | 130.00 |
+| V002       | A002          | T002      | 2024-02-15    | 103.00 |
+| V003       | A003          | T003      | 2024-03-15    |  79.00 |
+| V004       | A004          | T004      | 2024-04-15    |  68.00 |
+| V005       | A005          | T005      | 2024-05-15    |  85.00 |
+| V006       | A006          | T006      | 2024-06-15    |  78.00 |
+| V007       | A007          | T007      | 2024-07-15    | 104.00 |
+| V008       | A008          | T008      | 2024-08-15    |  71.00 |
+| V009       | A009          | T009      | 2024-09-15    |  83.00 |
+| V010       | A010          | T010      | 2024-10-15    |  90.00 |
+| V011       | A011          | T011      | 2024-11-15    | 113.00 |
+| V012       | A012          | T012      | 2024-12-15    |  85.00 |
+| V013       | A013          | T013      | 2025-01-15    |  69.00 |
+| V014       | A014          | T014      | 2025-02-15    | 102.00 |
+| V015       | A015          | T015      | 2025-03-15    |  93.00 |
+| V016       | A016          | T016      | 2025-04-15    |  67.00 |
+| V017       | A017          | T017      | 2025-05-15    | 113.00 |
+| V018       | A018          | T018      | 2025-06-15    | 118.00 |
+| V019       | A019          | T019      | 2025-07-15    | 106.00 |
+| V020       | A020          | T020      | 2025-08-15    | 113.00 |
++------------+---------------+-----------+---------------+--------+
+22 rows in set (0.00 sec)
+
+mysql> SELECT * FROM SubscriptionType ORDER BY subscription_type_id;
++----------------------+------------+-------------------------------+
+| subscription_type_id | company_id | subscription_name             |
++----------------------+------------+-------------------------------+
+| ST01                 | C001       | D23 Gold Membership           |
+| ST02                 | C002       | Disney Animation All-Access   |
+| ST03                 | C003       | Pixar Pals Membership         |
+| ST04                 | C004       | Marvel Unlimited              |
+| ST05                 | C005       | Star Wars Insider             |
+| ST06                 | C006       | ESPN+ Subscription            |
+| ST07                 | C007       | ABC App Premium               |
+| ST08                 | C008       | 20th Century Film Club        |
+| ST09                 | C009       | Searchlight Indie Club        |
+| ST10                 | C010       | Disneyland Magic Key Pass     |
+| ST11                 | C011       | Disney World Annual Pass      |
+| ST12                 | C012       | Castaway Club Gold            |
+| ST13                 | C013       | Disney Gamer Club             |
+| ST14                 | C014       | Broadway Insider Access       |
+| ST15                 | C015       | Disney Channel Fan Club       |
+| ST16                 | C016       | Disney Vacation Club          |
+| ST17                 | C017       | Imagineering Behind-the-Magic |
+| ST18                 | C018       | Hulu Subscription             |
+| ST19                 | C019       | NatGeo Magazine Annual        |
+| ST20                 | C020       | Disney+ Annual Plan           |
++----------------------+------------+-------------------------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM SUBSCRIPTION ORDER BY company_id, subscriber_id;
++------------+---------------+----------------------+------------+------------+
+| company_id | subscriber_id | subscription_type_id | start_date | end_date   |
++------------+---------------+----------------------+------------+------------+
+| C001       | S001          | ST01                 | 2023-01-01 | 2023-12-31 |
+| C002       | S002          | ST02                 | 2023-02-01 | 2024-01-31 |
+| C003       | S003          | ST03                 | 2023-03-01 | 2024-02-29 |
+| C004       | S004          | ST04                 | 2023-04-01 | 2024-03-31 |
+| C005       | S005          | ST05                 | 2023-05-01 | 2024-04-30 |
+| C006       | S006          | ST06                 | 2023-06-01 | 2024-05-31 |
+| C007       | S007          | ST07                 | 2023-07-01 | 2024-06-30 |
+| C008       | S008          | ST08                 | 2023-08-01 | 2024-07-31 |
+| C009       | S009          | ST09                 | 2023-09-01 | 2024-08-31 |
+| C010       | S010          | ST10                 | 2023-10-01 | 2024-09-30 |
+| C011       | S011          | ST11                 | 2023-11-01 | 2024-10-31 |
+| C012       | S012          | ST12                 | 2023-12-01 | 2024-11-30 |
+| C013       | S013          | ST13                 | 2024-01-01 | 2024-12-31 |
+| C014       | S014          | ST14                 | 2024-02-01 | 2025-01-31 |
+| C015       | S015          | ST15                 | 2024-03-01 | 2025-02-28 |
+| C016       | S016          | ST16                 | 2024-04-01 | 2025-03-31 |
+| C017       | S017          | ST17                 | 2024-05-01 | 2025-04-30 |
+| C018       | S018          | ST18                 | 2024-06-01 | 2025-05-31 |
+| C019       | S019          | ST19                 | 2024-07-01 | 2025-06-30 |
+| C020       | S020          | ST20                 | 2024-08-01 | 2025-07-31 |
++------------+---------------+----------------------+------------+------------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM COMPANY_MOVIEPRODUCTION ORDER BY company_id, production_id;
++------------+---------------+----------------+
+| company_id | production_id | funding_amount |
++------------+---------------+----------------+
+| C001       | P006          |     1500000.00 |
+| C001       | P014          |    40000000.00 |
+| C001       | P016          |   140000000.00 |
+| C001       | P017          |     6000000.00 |
+| C002       | P001          |   150000000.00 |
+| C002       | P005          |    45000000.00 |
+| C003       | P002          |   200000000.00 |
+| C003       | P015          |   175000000.00 |
+| C004       | P003          |   356000000.00 |
+| C004       | P009          |   200000000.00 |
+| C005       | P004          |   200000000.00 |
+| C005       | P010          |    20000000.00 |
+| C008       | P007          |   350000000.00 |
+| C008       | P019          |    18000000.00 |
+| C008       | P020          |    75000000.00 |
+| C009       | P008          |     5000000.00 |
+| C015       | P011          |     4000000.00 |
+| C018       | P012          |     5000000.00 |
+| C019       | P013          |     1500000.00 |
+| C019       | P018          |     5000000.00 |
++------------+---------------+----------------+
+20 rows in set (0.00 sec)
+
+mysql> Query 2: INNER JOIN with junction table and two related tables
+    -> SELECT 
+    ->     cc.cast_and_crew_id,
+    ->     cc.name AS cast_crew_name,
+    ->     cc.role,
+    ->     c.name AS company_name,
+    ->     mp.title AS movie_title,
+    ->     mp.genre,
+    ->     mp.release_date
+    -> FROM CASTANDCREW cc
+    -> INNER JOIN COMPANY c ON cc.company_id = c.company_id
+    -> INNER JOIN MOVIEPRODUCTION mp ON cc.production_id = mp.production_id
+    -> ORDER BY cc.company_id, cc.production_id, cc.cast_and_crew_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'Query 2: INNER JOIN with junction table and two related tables
+SELECT 
+    cc.ca' at line 1
+mysql> 
+mysql>     cc.cast_and_crew_id,
+    ->     cc.name AS cast_crew_name,
+    ->     cc.role,
+    ->     c.name AS company_name,
+    ->     mp.title AS movie_title,
+    ->     mp.genre,
+    ->     mp.release_date
+    -> FROM CASTANDCREW cc
+    -> INNER JOIN COMPANY c ON cc.company_id = c.company_id
+    -> INNER JOIN MOVIEPRODUCTION mp ON cc.production_id = mp.production_id
+    -> ORDER BY cc.company_id, cc.production_id, cc.cast_and_crew_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'cc.cast_and_crew_id,
+    cc.name AS cast_crew_name,
+    cc.role,
+    c.name AS c' at line 1
+mysql> SELECT 
+    ->     cc.cast_and_crew_id,
+    ->     cc.name AS cast_crew_name,
+    ->     cc.role,
+    ->     c.name AS company_name,
+    ->     mp.title AS movie_title,
+    ->     mp.genre,
+    ->     mp.release_date
+    -> FROM CASTANDCREW cc
+    -> INNER JOIN COMPANY c ON cc.company_id = c.company_id
+    -> INNER JOIN MOVIEPRODUCTION mp ON cc.production_id = mp.production_id
+    -> ORDER BY cc.company_id, cc.production_id, cc.cast_and_crew_id;
++------------------+-------------------+---------------------+-------------------------------+--------------------------------------------------------+-----------------+--------------+
+| cast_and_crew_id | cast_crew_name    | role                | company_name                  | movie_title                                            | genre           | release_date |
++------------------+-------------------+---------------------+-------------------------------+--------------------------------------------------------+-----------------+--------------+
+| CC06             | Adriana Caselotti | Voice Actress       | The Walt Disney Company       | Snow White and the Seven Dwarfs                        | Animation       | 1937-12-21   |
+| CC16             | Johnny Depp       | Actor               | The Walt Disney Company       | Pirates of the Caribbean: The Curse of the Black Pearl | Adventure       | 2003-07-09   |
+| CC17             | Julie Andrews     | Actress             | The Walt Disney Company       | Mary Poppins                                           | Family          | 1964-08-27   |
+| CC01             | Idina Menzel      | Voice Actress       | Walt Disney Animation Studios | Frozen II                                              | Animation       | 2019-11-22   |
+| CC05             | Matthew Broderick | Voice Actor         | Walt Disney Animation Studios | The Lion King                                          | Animation       | 1994-06-24   |
+| CC02             | Tom Hanks         | Voice Actor         | Pixar Animation Studios       | Toy Story 4                                            | Animation       | 2019-06-21   |
+| CC15             | Ed Asner          | Voice Actor         | Pixar Animation Studios       | Up                                                     | Animation       | 2009-05-29   |
+| CC03             | Robert Downey Jr. | Actor               | Marvel Studios                | Avengers: Endgame                                      | Superhero       | 2019-04-26   |
+| CC09             | Chadwick Boseman  | Actor               | Marvel Studios                | Black Panther                                          | Superhero       | 2018-02-16   |
+| CC04             | Mark Hamill       | Actor               | Lucasfilm Ltd.                | Star Wars: The Last Jedi                               | Science Fiction | 2017-12-15   |
+| CC10             | Harrison Ford     | Actor               | Lucasfilm Ltd.                | Indiana Jones and the Raiders of the Lost Ark          | Adventure       | 1981-06-12   |
+| CC18             | Ezra Edelman      | Director            | ESPN Inc.                     | O.J.: Made in America                                  | Documentary     | 2016-06-11   |
+| CC07             | James Cameron     | Director            | 20th Century Studios          | Avatar: The Way of Water                               | Science Fiction | 2022-12-16   |
+| CC19             | Macaulay Culkin   | Actor               | 20th Century Studios          | Home Alone                                             | Comedy          | 1990-11-16   |
+| CC20             | Dan Castellaneta  | Voice Actor         | 20th Century Studios          | The Simpsons Movie                                     | Animation       | 2007-07-27   |
+| CC08             | Chloé Zhao        | Director            | Searchlight Pictures          | Nomadland                                              | Drama           | 2020-12-04   |
+| CC11             | Zac Efron         | Actor               | Disney Channel                | High School Musical                                    | Musical         | 2006-01-20   |
+| CC12             | Andy Samberg      | Actor               | Hulu LLC                      | Palm Springs                                           | Comedy          | 2020-07-10   |
+| CC13             | Alex Honnold      | Documentary Subject | National Geographic Partners  | Free Solo                                              | Documentary     | 2018-09-28   |
+| CC14             | Anna Kendrick     | Actress             | Disney+                       | Noelle                                                 | Family          | 2019-11-12   |
++------------------+-------------------+---------------------+-------------------------------+--------------------------------------------------------+-----------------+--------------+
+20 rows in set (0.00 sec)
+
+mysql> --Query 3: LEFT OUTER JOIN with two or more tables
+    -> SELECT 
+    ->     c.company_id,
+    ->     c.name AS company_name,
+    ->     c.industry_type,
+    ->     e.employee_id,
+    ->     e.name AS employee_name,
+    ->     e.role,
+    ->     e.salary
+    -> FROM COMPANY c
+    -> LEFT OUTER JOIN EMPLOYS emp ON c.company_id = emp.company_id
+    -> LEFT OUTER JOIN EMPLOYEE e ON emp.employee_id = e.employee_id
+    -> ORDER BY c.company_id, e.employee_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '--Query 3: LEFT OUTER JOIN with two or more tables
+SELECT 
+    c.company_id,
+   ' at line 1
+mysql> -- --Query 3: LEFT OUTER JOIN with two or more tables
+mysql> SELECT 
+    ->     c.company_id,
+    ->     c.name AS company_name,
+    ->     c.industry_type,
+    ->     e.employee_id,
+    ->     e.name AS employee_name,
+    ->     e.role,
+    ->     e.salary
+    -> FROM COMPANY c
+    -> LEFT OUTER JOIN EMPLOYS emp ON c.company_id = emp.company_id
+    -> LEFT OUTER JOIN EMPLOYEE e ON emp.employee_id = e.employee_id
+    -> ORDER BY c.company_id, e.employee_id;
++------------+----------------------------------------+----------------------+-------------+-------------------+-------------------------------------+------------+
+| company_id | company_name                           | industry_type        | employee_id | employee_name     | role                                | salary     |
++------------+----------------------------------------+----------------------+-------------+-------------------+-------------------------------------+------------+
+| C001       | The Walt Disney Company                | Entertainment        | E001        | Robert Iger       | Chief Executive Officer             | 1500000.00 |
+| C002       | Walt Disney Animation Studios          | Film Production      | E002        | Jennifer Lee      | Chief Creative Officer              |  300000.00 |
+| C003       | Pixar Animation Studios                | Film Production      | E003        | Pete Docter       | Chief Creative Officer              |  400000.00 |
+| C004       | Marvel Studios                         | Film Production      | E004        | Kevin Feige       | President, Marvel Studios           |  750000.00 |
+| C005       | Lucasfilm Ltd.                         | Film Production      | E005        | Kathleen Kennedy  | President, Lucasfilm                |  600000.00 |
+| C006       | ESPN Inc.                              | Sports Media         | E006        | James Pitaro      | Chairman, ESPN                      |  500000.00 |
+| C007       | American Broadcasting Company (ABC)    | Television Network   | E007        | Karey Burke       | President, ABC Entertainment        |  300000.00 |
+| C008       | 20th Century Studios                   | Film Production      | E008        | Steve Asbell      | President, 20th Century Studios     |  300000.00 |
+| C009       | Searchlight Pictures                   | Film Production      | E009        | David Greenbaum   | President, Searchlight Pictures     |  250000.00 |
+| C010       | Disneyland Resort                      | Theme Parks          | E010        | Ken Potrock       | President, Disneyland Resort        |  400000.00 |
+| C011       | Walt Disney World Resort               | Theme Parks          | E011        | Jeff Vahle        | President, Walt Disney World Resort |  400000.00 |
+| C012       | Disney Cruise Line                     | Cruise Line          | E012        | Thomas Mazloum    | President, Disney Cruise Line       |  350000.00 |
+| C013       | Disney Interactive                     | Interactive Media    | E013        | Karen Miller      | Director of Game Development        |  120000.00 |
+| C014       | Disney Theatrical Group                | Live Entertainment   | E014        | Thomas Schumacher | President, Disney Theatrical Group  |  450000.00 |
+| C015       | Disney Channel                         | Television Network   | E015        | Gary Marsh        | President, Disney Channel           |  400000.00 |
+| C016       | Disney Parks, Experiences and Products | Theme Parks & Retail | E016        | Josh D'Amaro      | Chairman, Disney Parks & Products   |  800000.00 |
+| C017       | Walt Disney Imagineering               | Theme Park R&D       | E017        | Barbara Bouza     | President, Walt Disney Imagineering |  300000.00 |
+| C018       | Hulu LLC                               | Streaming Service    | E018        | Joe Earley        | President, Hulu                     |  350000.00 |
+| C019       | National Geographic Partners           | Media Publishing     | E019        | Courteney Monroe  | CEO, National Geographic Partners   |  300000.00 |
+| C020       | Disney+                                | Streaming Service    | E020        | Michael Paull     | President, Disney+                  |  400000.00 |
++------------+----------------------------------------+----------------------+-------------+-------------------+-------------------------------------+------------+
+20 rows in set (0.00 sec)
+
+mysql> -- Query 4: Single-row subquery
+mysql> SELECT 
+    ->     employee_id,
+    ->     name,
+    ->     role,
+    ->     salary
+    -> FROM EMPLOYEE
+    -> WHERE salary = (SELECT MAX(salary) FROM EMPLOYEE)
+    -> ORDER BY employee_id;
++-------------+-------------+-------------------------+------------+
+| employee_id | name        | role                    | salary     |
++-------------+-------------+-------------------------+------------+
+| E001        | Robert Iger | Chief Executive Officer | 1500000.00 |
++-------------+-------------+-------------------------+------------+
+1 row in set (0.00 sec)
+
+mysql> -- Query 5: Multiple-row subquery
+mysql> SELECT 
+    ->     company_id,
+    ->     name,
+    ->     industry_type,
+    ->     address
+    -> FROM COMPANY
+    -> WHERE company_id IN (
+    ->     SELECT company_id 
+    ->     FROM SHAREHOLDING 
+    ->     WHERE SharesOwned > 5000000
+    -> )
+    -> ORDER BY company_id;
++------------+-------------------------------+-----------------+-----------------------------------------+
+| company_id | name                          | industry_type   | address                                 |
++------------+-------------------------------+-----------------+-----------------------------------------+
+| C001       | The Walt Disney Company       | Entertainment   | 500 S Buena Vista St, Burbank, CA 91521 |
+| C002       | Walt Disney Animation Studios | Film Production | 2100 W Riverside Dr, Burbank, CA 91506  |
+| C003       | Pixar Animation Studios       | Film Production | 1200 Park Ave, Emeryville, CA 94608     |
+| C004       | Marvel Studios                | Film Production | 500 S Buena Vista St, Burbank, CA 91521 |
+| C005       | Lucasfilm Ltd.                | Film Production | Letterman Dr, San Francisco, CA 94129   |
+| C006       | ESPN Inc.                     | Sports Media    | 935 Middle Street, Bristol, CT 06010    |
++------------+-------------------------------+-----------------+-----------------------------------------+
+6 rows in set (0.00 sec)
+
+mysql> -- Query 6: Aggregate results with multiple columns in SELECT
+mysql> SELECT 
+    ->     c.company_id,
+    ->     c.name AS company_name,
+    ->     COUNT(cm.merchandise_id) AS total_merchandise,
+    ->     SUM(cm.quantity) AS total_quantity,
+    ->     AVG(m.price) AS avg_price
+    -> FROM COMPANY c
+    -> INNER JOIN COMPANYMERCHANDISE cm ON c.company_id = cm.company_id
+    -> INNER JOIN MERCHANDISE m ON cm.merchandise_id = m.merchandise_id
+    -> GROUP BY c.company_id, c.name
+    -> ORDER BY c.company_id;
++------------+----------------------------------------+-------------------+----------------+------------+
+| company_id | company_name                           | total_merchandise | total_quantity | avg_price  |
++------------+----------------------------------------+-------------------+----------------+------------+
+| C001       | The Walt Disney Company                |                 1 |            485 |  25.990000 |
+| C002       | Walt Disney Animation Studios          |                 1 |            400 |  19.990000 |
+| C003       | Pixar Animation Studios                |                 1 |            219 |  89.990000 |
+| C004       | Marvel Studios                         |                 1 |            291 |  29.990000 |
+| C005       | Lucasfilm Ltd.                         |                 1 |            336 | 129.990000 |
+| C006       | ESPN Inc.                              |                 1 |             97 |  15.990000 |
+| C007       | American Broadcasting Company (ABC)    |                 1 |            231 |   9.990000 |
+| C008       | 20th Century Studios                   |                 1 |            152 |  39.990000 |
+| C009       | Searchlight Pictures                   |                 1 |            164 |   9.990000 |
+| C010       | Disneyland Resort                      |                 1 |            358 |  24.990000 |
+| C011       | Walt Disney World Resort               |                 1 |            445 |  29.990000 |
+| C012       | Disney Cruise Line                     |                 1 |            201 |  29.990000 |
+| C013       | Disney Interactive                     |                 1 |            165 |  59.990000 |
+| C014       | Disney Theatrical Group                |                 1 |            257 |  15.990000 |
+| C015       | Disney Channel                         |                 1 |            261 |  29.990000 |
+| C016       | Disney Parks, Experiences and Products |                 1 |            191 |  99.990000 |
+| C017       | Walt Disney Imagineering               |                 1 |            117 |  49.990000 |
+| C018       | Hulu LLC                               |                 1 |            135 |  59.990000 |
+| C019       | National Geographic Partners           |                 1 |            274 | 149.990000 |
+| C020       | Disney+                                |                 1 |            442 |  39.990000 |
++------------+----------------------------------------+-------------------+----------------+------------+
+20 rows in set (0.00 sec)
+
+mysql> -- Query 7: Subquery using NOT IN operator
+mysql> SELECT 
+    ->     subscriber_id,
+    ->     name,
+    ->     email,
+    ->     join_date
+    -> FROM SUBSCRIBER
+    -> WHERE subscriber_id NOT IN (
+    ->     SELECT subscriber_id 
+    ->     FROM SUBSCRIPTION
+    -> )
+    -> ORDER BY subscriber_id;
++---------------+---------------+-------------------------+------------+
+| subscriber_id | name          | email                   | join_date  |
++---------------+---------------+-------------------------+------------+
+| S021          | John Doe      | john.doe@gmail.com      | 2024-02-01 |
+| S022          | Lisa Martinez | lisa.martinez@gmail.com | 2024-02-10 |
++---------------+---------------+-------------------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> -- Query 8: UNION statement
+mysql> SELECT 
+    ->     'Employee' AS contact_type,
+    ->     employee_id AS id,
+    ->     contact_info
+    -> FROM EMPLOYEE_CONTACT
+    -> UNION
+    -> SELECT 
+    ->     'Stockholder' AS contact_type,
+    ->     stock_holder_id AS id,
+    ->     contact_info
+    -> FROM STOCKHOLDERCONTACT
+    -> ORDER BY contact_type, id;
++--------------+------+-----------------------------------------+
+| contact_type | id   | contact_info                            |
++--------------+------+-----------------------------------------+
+| Employee     | E001 | robert.iger@disney.com                  |
+| Employee     | E002 | jennifer.lee@disneyanimation.com        |
+| Employee     | E003 | pete.docter@pixar.com                   |
+| Employee     | E004 | kevin.feige@marvel.com                  |
+| Employee     | E005 | kathleen.kennedy@lucasfilm.com          |
+| Employee     | E006 | james.pitaro@espn.com                   |
+| Employee     | E007 | karey.burke@abc.com                     |
+| Employee     | E008 | steve.asbell@20thcenturystudios.com     |
+| Employee     | E009 | david.greenbaum@searchlightpictures.com |
+| Employee     | E010 | ken.potrock@disneyland.com              |
+| Employee     | E011 | jeff.vahle@disneyworld.com              |
+| Employee     | E012 | thomas.mazloum@disneycruise.com         |
+| Employee     | E013 | karen.miller@disneyinteractive.com      |
+| Employee     | E014 | thomas.schumacher@disneytheatrical.com  |
+| Employee     | E015 | gary.marsh@disneychannel.com            |
+| Employee     | E016 | josh.damaro@disneyparks.com             |
+| Employee     | E017 | barbara.bouza@disney.com                |
+| Employee     | E018 | joe.earley@hulu.com                     |
+| Employee     | E019 | courteney.monroe@natgeo.com             |
+| Employee     | E020 | michael.paull@disneyplus.com            |
+| Stockholder  | SH01 | contact@vanguard.com                    |
+| Stockholder  | SH02 | contact@blackrock.com                   |
+| Stockholder  | SH03 | contact@statestreet.com                 |
+| Stockholder  | SH04 | lpjtrust@example.com                    |
+| Stockholder  | SH05 | glucas@example.com                      |
+| Stockholder  | SH06 | ikep@marvel.com                         |
+| Stockholder  | SH07 | roy.disney@disney.com                   |
+| Stockholder  | SH08 | abigail@example.com                     |
+| Stockholder  | SH09 | christine.mccarthy@disney.com           |
+| Stockholder  | SH10 | contact@morganstanley.com               |
+| Stockholder  | SH11 | contact@fidelity.com                    |
+| Stockholder  | SH12 | contact@jpmorgan.com                    |
+| Stockholder  | SH13 | contact@calpers.com                     |
+| Stockholder  | SH14 | meisner@example.com                     |
+| Stockholder  | SH15 | susan.arnold@example.com                |
+| Stockholder  | SH16 | contact@troweprice.com                  |
+| Stockholder  | SH17 | contact@citadel.com                     |
+| Stockholder  | SH18 | contact@silverlake.com                  |
+| Stockholder  | SH19 | info@mcduckllc.com                      |
+| Stockholder  | SH20 | contact@kingdom.com                     |
++--------------+------+-----------------------------------------+
+40 rows in set (0.00 sec)
+
+mysql> -- Query 9: NOT EXISTS operator
+mysql> SELECT 
+    ->     c.client_id,
+    ->     c.name AS client_name
+    -> FROM CLIENT c
+    -> WHERE NOT EXISTS (
+    ->     SELECT 1 
+    ->     FROM COMPANYCLIENTRELATION ccr 
+    ->     WHERE ccr.client_id = c.client_id 
+    ->     AND ccr.Status = 'Active'
+    -> )
+    -> ORDER BY c.client_id;
++-----------+-----------------------+
+| client_id | client_name           |
++-----------+-----------------------+
+| CL04      | The Coca-Cola Company |
+| CL06      | Netflix, Inc.         |
+| CL08      | Mattel, Inc.          |
+| CL10      | Adidas AG             |
+| CL11      | Kellogg Company       |
+| CL18      | Panasonic Corporation |
++-----------+-----------------------+
+6 rows in set (0.00 sec)
+
+mysql> -- Query 10: Subquery with NOT NULL in inner queryattractions
+mysql> SELECT 
+    ->     mp.production_id,
+    ->     mp.title,
+    ->     mp.genre,
+    ->     mp.budget,
+    ->     mp.release_date
+    -> FROM MOVIEPRODUCTION mp
+    -> WHERE mp.production_id IN (
+    ->     SELECT production_id 
+    ->     FROM CASTANDCREW 
+    ->     WHERE name IS NOT NULL
+    -> )
+    -> ORDER BY mp.production_id;
++---------------+--------------------------------------------------------+-----------------+--------------+--------------+
+| production_id | title                                                  | genre           | budget       | release_date |
++---------------+--------------------------------------------------------+-----------------+--------------+--------------+
+| P001          | Frozen II                                              | Animation       | 150000000.00 | 2019-11-22   |
+| P002          | Toy Story 4                                            | Animation       | 200000000.00 | 2019-06-21   |
+| P003          | Avengers: Endgame                                      | Superhero       | 356000000.00 | 2019-04-26   |
+| P004          | Star Wars: The Last Jedi                               | Science Fiction | 200000000.00 | 2017-12-15   |
+| P005          | The Lion King                                          | Animation       |  45000000.00 | 1994-06-24   |
+| P006          | Snow White and the Seven Dwarfs                        | Animation       |   1500000.00 | 1937-12-21   |
+| P007          | Avatar: The Way of Water                               | Science Fiction | 350000000.00 | 2022-12-16   |
+| P008          | Nomadland                                              | Drama           |   5000000.00 | 2020-12-04   |
+| P009          | Black Panther                                          | Superhero       | 200000000.00 | 2018-02-16   |
+| P010          | Indiana Jones and the Raiders of the Lost Ark          | Adventure       |  20000000.00 | 1981-06-12   |
+| P011          | High School Musical                                    | Musical         |   4000000.00 | 2006-01-20   |
+| P012          | Palm Springs                                           | Comedy          |   5000000.00 | 2020-07-10   |
+| P013          | Free Solo                                              | Documentary     |   1500000.00 | 2018-09-28   |
+| P014          | Noelle                                                 | Family          |  40000000.00 | 2019-11-12   |
+| P015          | Up                                                     | Animation       | 175000000.00 | 2009-05-29   |
+| P016          | Pirates of the Caribbean: The Curse of the Black Pearl | Adventure       | 140000000.00 | 2003-07-09   |
+| P017          | Mary Poppins                                           | Family          |   6000000.00 | 1964-08-27   |
+| P018          | O.J.: Made in America                                  | Documentary     |   5000000.00 | 2016-06-11   |
+| P019          | Home Alone                                             | Comedy          |  18000000.00 | 1990-11-16   |
+| P020          | The Simpsons Movie                                     | Animation       |  75000000.00 | 2007-07-27   |
++---------------+--------------------------------------------------------+-----------------+--------------+--------------+
+20 rows in set (0.00 sec)
+
+mysql> \t
+mysql> -- Business Task 8: Disney's Marketing Team wants to identify subscribers who have purchased streaming/membership subscriptions but have NEVER  visited any Disney parks or attractions. This represents a major cross-selling opportunity to convert digital subscribers into park visitors and increase overall customer lifetime value.
+mysql> 
+mysql> SELECT 
+    -> 
+    ->     s.subscriber_id,
+    -> 
+    ->     s.name AS subscriber_name,
+    -> 
+    ->     s.email,
+    -> 
+    ->     s.join_date,
+    -> 
+    ->     c.name AS subscribed_to,
+    -> 
+    ->     sub.start_date,
+    -> 
+    ->     sub.end_date,
+    -> 
+    ->     DATEDIFF(sub.end_date, CURDATE()) AS days_remaining,
+    -> 
+    ->     'DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY' AS marketing_status
+    -> 
+    -> FROM SUBSCRIBER s
+    -> 
+    -> JOIN SUBSCRIPTION sub 
+    -> 
+    ->     ON s.subscriber_id = sub.subscriber_id
+    -> 
+    -> JOIN COMPANY c 
+    -> 
+    ->     ON sub.company_id = c.company_id
+    -> 
+    -> WHERE NOT EXISTS (
+    -> 
+    ->     SELECT 1
+    -> 
+    ->     FROM VISITOR v
+    -> 
+    ->     WHERE v.name = s.name
+    -> 
+    -> )
+    -> 
+    -> ORDER BY 
+    -> 
+    ->     sub.end_date ASC,
+    -> 
+    ->     s.subscriber_id;
++---------------+------------------+----------------------------+------------+----------------------------------------+------------+------------+----------------+------------------------------------------------+
+| subscriber_id | subscriber_name  | email                      | join_date  | subscribed_to                          | start_date | end_date   | days_remaining | marketing_status                               |
++---------------+------------------+----------------------------+------------+----------------------------------------+------------+------------+----------------+------------------------------------------------+
+| S001          | Alex Johnson     | alex.johnson@gmail.com     | 2019-11-12 | The Walt Disney Company                | 2023-01-01 | 2023-12-31 |           -708 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S002          | Maria Gonzalez   | maria.gonzalez@yahoo.com   | 2020-01-05 | Walt Disney Animation Studios          | 2023-02-01 | 2024-01-31 |           -677 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S003          | John Smith       | john.smith@hotmail.com     | 2018-07-20 | Pixar Animation Studios                | 2023-03-01 | 2024-02-29 |           -648 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S004          | Emily Davis      | emily.davis@gmail.com      | 2021-03-14 | Marvel Studios                         | 2023-04-01 | 2024-03-31 |           -617 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S005          | Michael Brown    | michael.brown@outlook.com  | 2017-08-30 | Lucasfilm Ltd.                         | 2023-05-01 | 2024-04-30 |           -587 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S006          | Sarah Wilson     | sarah.wilson@gmail.com     | 2022-06-01 | ESPN Inc.                              | 2023-06-01 | 2024-05-31 |           -556 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S007          | David Lee        | david.lee@yahoo.com        | 2019-09-10 | American Broadcasting Company (ABC)    | 2023-07-01 | 2024-06-30 |           -526 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S008          | Priya Patel      | priya.patel@gmail.com      | 2020-12-25 | 20th Century Studios                   | 2023-08-01 | 2024-07-31 |           -495 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S009          | Akira Yamamoto   | akira.yamamoto@yahoo.com   | 2021-05-05 | Searchlight Pictures                   | 2023-09-01 | 2024-08-31 |           -464 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S010          | Chen Wei         | chen.wei@gmail.com         | 2016-02-19 | Disneyland Resort                      | 2023-10-01 | 2024-09-30 |           -434 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S011          | Mohammed Ahmed   | mohammed.ahmed@hotmail.com | 2018-11-11 | Walt Disney World Resort               | 2023-11-01 | 2024-10-31 |           -403 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S012          | Ivan Petrov      | ivan.petrov@gmail.com      | 2023-01-01 | Disney Cruise Line                     | 2023-12-01 | 2024-11-30 |           -373 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S013          | Carlos Rodriguez | carlos.rodriguez@yahoo.com | 2019-07-07 | Disney Interactive                     | 2024-01-01 | 2024-12-31 |           -342 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S014          | Jane Miller      | jane.miller@gmail.com      | 2018-04-22 | Disney Theatrical Group                | 2024-02-01 | 2025-01-31 |           -311 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S015          | Noel Thompson    | noel.thompson@outlook.com  | 2020-09-15 | Disney Channel                         | 2024-03-01 | 2025-02-28 |           -283 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S016          | Priyanka Singh   | priyanka.singh@gmail.com   | 2021-11-11 | Disney Parks, Experiences and Products | 2024-04-01 | 2025-03-31 |           -252 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S017          | Abdul Rahman     | abdul.rahman@yahoo.com     | 2017-01-30 | Walt Disney Imagineering               | 2024-05-01 | 2025-04-30 |           -222 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S018          | Alice Kim        | alice.kim@gmail.com        | 2022-02-02 | Hulu LLC                               | 2024-06-01 | 2025-05-31 |           -191 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S019          | Linda Martinez   | linda.martinez@hotmail.com | 2019-03-03 | National Geographic Partners           | 2024-07-01 | 2025-06-30 |           -161 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
+| S020          | Kevin Nguyen     | kevin.nguyen@gmail.com     | 2018-05-25 | Disney+                                | 2024-08-01 | 2025-07-31 |           -130 | DIGITAL-ONLY CUSTOMER - PARK VISIT OPPORTUNITY |
++---------------+------------------+----------------------------+------------+----------------------------------------+------------+------------+----------------+------------------------------------------------+
+20 rows in set (0.01 sec)
+
+mysql> -- Business Task 10: Disney's Executive Leadership wants a comprehensive  organizational structure report showing the relationship between companies, their departments, department heads, and the company's digital presence.This report helps assess organizational alignment, leadership distribution,and ensures all business units have proper web visibility for stakeholders.
+mysql> 
+mysql> SELECT 
+    -> 
+    ->     c.company_id,
+    -> 
+    ->     c.name AS company_name,
+    -> 
+    ->     c.industry_type,
+    -> 
+    ->     c.address,
+    -> 
+    ->     cd.department_id,
+    -> 
+    ->     d.name AS department_name,
+    -> 
+    ->     e.name AS department_head,
+    -> 
+    ->     e.role AS head_role,
+    -> 
+    ->     e.salary AS head_salary,
+    -> 
+    ->     e.hire_date,
+    -> 
+    ->     cp.website,
+    -> 
+    ->     cp.motto,
+    -> 
+    ->     TIMESTAMPDIFF(YEAR, e.hire_date, CURDATE()) AS years_of_service,
+    -> 
+    ->     CASE 
+    -> 
+    ->         WHEN e.salary > 500000 THEN 'Executive Level'
+    -> 
+    ->         WHEN e.salary > 300000 THEN 'Senior Management'
+    -> 
+    ->         ELSE 'Management'
+    -> 
+    ->     END AS leadership_tier
+    -> 
+    -> FROM COMPANY c
+    -> 
+    -> JOIN COMPANY_DEPARTMENTS cd 
+    -> 
+    ->     ON c.company_id = cd.company_id
+    -> 
+    -> JOIN DEPARTMENT d 
+    -> 
+    ->     ON cd.department_id = d.department_id 
+    -> 
+    ->     AND cd.company_id = d.company_id
+    -> 
+    -> JOIN EMPLOYS emp 
+    -> 
+    ->     ON c.company_id = emp.company_id
+    -> 
+    -> JOIN EMPLOYEE e 
+    -> 
+    ->     ON emp.employee_id = e.employee_id
+    -> 
+    -> JOIN COMPANYPROFILE cp 
+    -> 
+    ->     ON c.company_id = cp.company_id
+    -> 
+    -> ORDER BY 
+    -> 
+    ->     c.industry_type,
+    -> 
+    ->     c.company_id,
+    -> 
+    ->     e.salary DESC;
++------------+----------------------------------------+----------------------+--------------------------------------------+---------------+------------------------+-------------------+-------------------------------------+-------------+------------+------------------------------------+------------------------------------+------------------+-------------------+
+| company_id | company_name                           | industry_type        | address                                    | department_id | department_name        | department_head   | head_role                           | head_salary | hire_date  | website                            | motto                              | years_of_service | leadership_tier   |
++------------+----------------------------------------+----------------------+--------------------------------------------+---------------+------------------------+-------------------+-------------------------------------+-------------+------------+------------------------------------+------------------------------------+------------------+-------------------+
+| C012       | Disney Cruise Line                     | Cruise Line          | 210 Celebration Pl, Celebration, FL 34747  | D012          | Hospitality Department | Thomas Mazloum    | President, Disney Cruise Line       |   350000.00 | 2021-04-01 | https://disneycruise.com           | Where Magic Meets the Sea          |                4 | Senior Management |
+| C001       | The Walt Disney Company                | Entertainment        | 500 S Buena Vista St, Burbank, CA 91521    | D001          | Corporate Strategy     | Robert Iger       | Chief Executive Officer             |  1500000.00 | 1996-07-01 | https://thewaltdisneycompany.com   | Where Dreams Come True             |               29 | Executive Level   |
+| C002       | Walt Disney Animation Studios          | Film Production      | 2100 W Riverside Dr, Burbank, CA 91506     | D002          | Animation Department   | Jennifer Lee      | Chief Creative Officer              |   300000.00 | 2010-03-15 | https://disneyanimation.com        | Dream, Create, Inspire             |               15 | Management        |
+| C003       | Pixar Animation Studios                | Film Production      | 1200 Park Ave, Emeryville, CA 94608        | D003          | Story and Animation    | Pete Docter       | Chief Creative Officer              |   400000.00 | 1995-05-01 | https://pixar.com                  | Story is King                      |               30 | Senior Management |
+| C004       | Marvel Studios                         | Film Production      | 500 S Buena Vista St, Burbank, CA 91521    | D004          | Creative Development   | Kevin Feige       | President, Marvel Studios           |   750000.00 | 2005-01-01 | https://marvel.com/studios         | A Universe of Heroes               |               20 | Executive Level   |
+| C005       | Lucasfilm Ltd.                         | Film Production      | Letterman Dr, San Francisco, CA 94129      | D005          | Production Department  | Kathleen Kennedy  | President, Lucasfilm                |   600000.00 | 2012-10-30 | https://lucasfilm.com              | Imagination with no limits         |               13 | Executive Level   |
+| C008       | 20th Century Studios                   | Film Production      | 10201 W Pico Blvd, Los Angeles, CA 90064   | D008          | Film Production        | Steve Asbell      | President, 20th Century Studios     |   300000.00 | 2020-01-25 | https://www.20thcenturystudios.com | Legacy of Storytelling             |                5 | Management        |
+| C009       | Searchlight Pictures                   | Film Production      | 10201 W Pico Blvd, Los Angeles, CA 90064   | D009          | Marketing Department   | David Greenbaum   | President, Searchlight Pictures     |   250000.00 | 2018-07-15 | https://searchlightpictures.com    | Spotlight on Storytelling          |                7 | Management        |
+| C013       | Disney Interactive                     | Interactive Media    | 1200 Grand Central Ave, Glendale, CA 91201 | D013          | Software Development   | Karen Miller      | Director of Game Development        |   120000.00 | 2015-09-01 | https://disneyinteractive.com      | Where Magic Meets Technology       |               10 | Management        |
+| C014       | Disney Theatrical Group                | Live Entertainment   | 214 W 42nd St, New York, NY 10036          | D014          | Stage Production       | Thomas Schumacher | President, Disney Theatrical Group  |   450000.00 | 1998-06-01 | https://disneytheatrical.com       | The Magic of Broadway              |               27 | Senior Management |
+| C019       | National Geographic Partners           | Media Publishing     | 1145 17th St NW, Washington, DC 20036      | D019          | Editorial Department   | Courteney Monroe  | CEO, National Geographic Partners   |   300000.00 | 2013-10-01 | https://nationalgeographic.com     | Explore the World                  |               12 | Management        |
+| C006       | ESPN Inc.                              | Sports Media         | 935 Middle Street, Bristol, CT 06010       | D006          | Broadcast Department   | James Pitaro      | Chairman, ESPN                      |   500000.00 | 2018-03-01 | https://espn.com                   | The Worldwide Leader in Sports     |                7 | Senior Management |
+| C018       | Hulu LLC                               | Streaming Service    | 2500 Broadway, Santa Monica, CA 90404      | D018          | Streaming Technology   | Joe Earley        | President, Hulu                     |   350000.00 | 2019-03-20 | https://hulu.com                   | Stream Your Favorite Stories       |                6 | Senior Management |
+| C020       | Disney+                                | Streaming Service    | 500 S Buena Vista St, Burbank, CA 91521    | D020          | Streaming Content      | Michael Paull     | President, Disney+                  |   400000.00 | 2017-08-15 | https://disneyplus.com             | All the magic in one place         |                8 | Senior Management |
+| C007       | American Broadcasting Company (ABC)    | Television Network   | 77 West 66th Street, New York, NY 10023    | D007          | Programming Department | Karey Burke       | President, ABC Entertainment        |   300000.00 | 2019-01-01 | https://abc.com                    | America's Network                  |                6 | Management        |
+| C015       | Disney Channel                         | Television Network   | 3800 W Alameda Ave, Burbank, CA 91505      | D015          | Original Programming   | Gary Marsh        | President, Disney Channel           |   400000.00 | 1994-08-15 | https://disneychannel.disney.com   | Follow Your Dreams                 |               31 | Senior Management |
+| C017       | Walt Disney Imagineering               | Theme Park R&D       | 1401 Flower St, Glendale, CA 91201         | D017          | Engineering & Design   | Barbara Bouza     | President, Walt Disney Imagineering |   300000.00 | 2020-07-01 | https://imagineering.disney.com    | If you can dream it, you can do it |                5 | Management        |
+| C010       | Disneyland Resort                      | Theme Parks          | 1313 Disneyland Dr, Anaheim, CA 92802      | D010          | Park Operations        | Ken Potrock       | President, Disneyland Resort        |   400000.00 | 2020-05-18 | https://disneyland.disney.go.com   | The Happiest Place on Earth        |                5 | Senior Management |
+| C011       | Walt Disney World Resort               | Theme Parks          | 1375 E Buena Vista Dr, Orlando, FL 32830   | D011          | Resort Operations      | Jeff Vahle        | President, Walt Disney World Resort |   400000.00 | 2020-05-18 | https://disneyworld.disney.go.com  | The Most Magical Place on Earth    |                5 | Senior Management |
+| C016       | Disney Parks, Experiences and Products | Theme Parks & Retail | 500 S Buena Vista St, Burbank, CA 91521    | D016          | Merchandise Division   | Josh D'Amaro      | Chairman, Disney Parks & Products   |   800000.00 | 2010-07-01 | https://disneyparks.disney.go.com  | Live the Magic Everyday            |               15 | Executive Level   |
++------------+----------------------------------------+----------------------+--------------------------------------------+---------------+------------------------+-------------------+-------------------------------------+-------------+------------+------------------------------------+------------------------------------+------------------+-------------------+
+20 rows in set (0.03 sec)
+
+mysql> \t
